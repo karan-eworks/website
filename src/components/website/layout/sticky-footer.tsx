@@ -34,7 +34,7 @@ export function StickyFooter() {
 							</div>
 							<Link
 								className="group inline-flex w-fit items-center gap-3 rounded-full bg-white px-6 py-3.5 font-medium text-black text-sm transition-all duration-300 hover:px-7"
-								href="#contact"
+								href="/contact-us"
 							>
 								Start a project
 								<ArrowUpRight

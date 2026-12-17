@@ -701,7 +701,7 @@
      INPUT
      ======================================================= */
 
-  --color-input: var(--input);
+  --color-input: var(--input-border);
   --color-input-hover: var(--input-hover);
   --color-input-disabled: var(--input-disabled);
   --color-input-border: var(--input-border);

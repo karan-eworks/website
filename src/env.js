@@ -7,6 +7,9 @@ export const env = createEnv({
 	 * isn't built with invalid env vars.
 	 */
 	server: {
+		RESEND_API_KEY: z.string().min(1).optional(),
+		CONTACT_FROM_EMAIL: z.string().email().optional(),
+		CONTACT_TO_EMAIL: z.string().email().optional(),
 		BETTER_AUTH_SECRET:
 			process.env.NODE_ENV === "production"
 				? z.string()
@@ -33,6 +36,9 @@ export const env = createEnv({
 	 * middlewares) or client-side so we need to destruct manually.
 	 */
 	runtimeEnv: {
+		RESEND_API_KEY: process.env.RESEND_API_KEY,
+		CONTACT_FROM_EMAIL: process.env.CONTACT_FROM_EMAIL,
+		CONTACT_TO_EMAIL: process.env.CONTACT_TO_EMAIL,
 		BETTER_AUTH_SECRET: process.env.BETTER_AUTH_SECRET,
 		BETTER_AUTH_GITHUB_CLIENT_ID: process.env.BETTER_AUTH_GITHUB_CLIENT_ID,
 		BETTER_AUTH_GITHUB_CLIENT_SECRET:

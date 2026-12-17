@@ -4,6 +4,6 @@ export const cta = {
 		"Bring us the next opportunity, challenge, or idea. We will shape the right mix of strategy, technology, marketing, creative, and content to move your business forward.",
 	action: {
 		label: "Start a project",
-		href: "#contact",
+		href: "/contact-us",
 	},
 } as const;

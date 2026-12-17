@@ -86,7 +86,7 @@ export function Header() {
 								navItemClasses,
 								isActivePath("/") && "text-primary",
 							)}
-							href="#top"
+							href="/"
 						>
 							Home
 						</Link>
@@ -128,10 +128,14 @@ export function Header() {
 						))}
 					</nav>
 					<div className="hidden items-center justify-end gap-6 font-medium text-[16px] lg:flex">
-						<Link className={navItemClasses} href="#contact">
+						<Link
+							aria-current={isActivePath("/contact-us") ? "page" : undefined}
+							className={navItemClasses}
+							href="/contact-us"
+						>
 							Contact Us
 						</Link>
-						<ActionLink className="h-[50px] px-7" href="#contact">
+						<ActionLink className="h-[50px] px-7" href="/contact-us">
 							Start a Project
 						</ActionLink>
 					</div>
@@ -193,7 +197,7 @@ export function Header() {
 							"block border-border border-b py-5 font-semibold text-xl transition-colors hover:text-primary",
 							isActivePath("/") && "text-primary",
 						)}
-						href="#top"
+						href="/"
 						onClick={() => setMobileOpen(false)}
 					>
 						Home
@@ -234,7 +238,11 @@ export function Header() {
 									{menuConfigs[menu].links.map((item) => (
 										<Link
 											className="block rounded-md px-2 py-3.5 text-base transition-colors hover:text-primary"
-											href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+											href={
+												item === "Contact"
+													? "/contact-us"
+													: `#${item.toLowerCase().replaceAll(" ", "-")}`
+											}
 											key={item}
 											onClick={() => setMobileOpen(false)}
 										>
@@ -246,10 +254,16 @@ export function Header() {
 						</div>
 					))}
 					<div className="mt-8 grid gap-3">
-						<ActionLink href="#contact" variant="outline">
+						<ActionLink
+							href="/contact-us"
+							onClick={() => setMobileOpen(false)}
+							variant="outline"
+						>
 							Contact Us
 						</ActionLink>
-						<ActionLink href="#contact">Start a Project</ActionLink>
+						<ActionLink href="/contact-us" onClick={() => setMobileOpen(false)}>
+							Start a Project
+						</ActionLink>
 					</div>
 				</nav>
 			)}

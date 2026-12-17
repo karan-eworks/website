@@ -30,7 +30,7 @@ export function Hero() {
 					together to help ambitious businesses grow with confidence.
 				</p>
 				<div className="mt-5 flex justify-center">
-					<ActionLink href="#contact">Start a Project</ActionLink>
+					<ActionLink href="/contact-us">Start a Project</ActionLink>
 				</div>
 			</section>
 			<div aria-live="off" className="hero-art">

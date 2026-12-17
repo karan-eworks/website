@@ -87,3 +87,23 @@ model Verification {
 
   @@map("verification")
 }
+
+model Inquiry {
+  id        String   @id @default(cuid())
+  name      String
+  email     String
+  company   String?
+  phone     String?
+  services  String[]
+  budget    String?
+  timeline  String?
+  message   String
+  status    String   @default("NEW") // NEW, CONTACTED, QUALIFIED, ARCHIVED
+  notes     String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  @@index([email])
+  @@index([status])
+  @@map("inquiry")
+}

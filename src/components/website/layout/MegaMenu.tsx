@@ -56,7 +56,9 @@ export function MegaMenu({
 				</p>
 				<nav aria-label={`${menu} links`} className="mt-7">
 					{config.links.map((link) => (
-						<MenuRow key={link}>{link}</MenuRow>
+						<MenuRow key={link} onClick={onClose}>
+							{link}
+						</MenuRow>
 					))}
 				</nav>
 			</section>

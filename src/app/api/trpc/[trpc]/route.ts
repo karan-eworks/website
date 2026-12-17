@@ -15,10 +15,39 @@ const createContext = async (req: NextRequest) => {
 	});
 };
 
-const handler = (req: NextRequest) =>
-	fetchRequestHandler({
+const handler = async (req: NextRequest) => {
+	let request: Request = req;
+	if (
+		req.method === "POST" &&
+		req.nextUrl.pathname
+			.split("/")
+			.pop()
+			?.split(",")
+			.includes("contact.submit") &&
+		req.body
+	) {
+		const reader = req.body.getReader();
+		const chunks: Uint8Array[] = [];
+		let size = 0;
+		while (true) {
+			const { done, value } = await reader.read();
+			if (done) break;
+			size += value.byteLength;
+			if (size > 32_768) {
+				await reader.cancel();
+				return new Response("Enquiry is too large.", { status: 413 });
+			}
+			chunks.push(value);
+		}
+		request = new Request(req.url, {
+			method: req.method,
+			headers: req.headers,
+			body: Buffer.concat(chunks),
+		});
+	}
+	return fetchRequestHandler({
 		endpoint: "/api/trpc",
-		req,
+		req: request,
 		router: appRouter,
 		createContext: () => createContext(req),
 		onError:
@@ -30,5 +59,6 @@ const handler = (req: NextRequest) =>
 					}
 				: undefined,
 	});
+};
 
 export { handler as GET, handler as POST };
